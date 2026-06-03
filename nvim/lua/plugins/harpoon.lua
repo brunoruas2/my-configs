@@ -26,12 +26,13 @@ return {
             }):find()
         end
 
-        vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end) -- add a file to the list
-	vim.keymap.set("n", "<leader>d", function() harpoon:list():remove() end) -- remove a file to the list
+        vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end, { desc = "Harpoon: adicionar arquivo" })
+        vim.keymap.set("n", "<leader>d", function() harpoon:list():remove() end, { desc = "Harpoon: remover arquivo" })
         vim.keymap.set("n", "<leader>fl", function() toggle_telescope(harpoon:list()) end, -- open up the list in telescope
             { desc = "Open harpoon window" })
         vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end) -- toggle the harpoon quick menu UI
         vim.keymap.set("n", "<C-n>", function() harpoon:list():next() end) -- jump to the next harpooned file
         vim.keymap.set("n", "<C-p>", function() harpoon:list():prev() end) -- jump to the previous harpooned file
+ 
     end
 }

@@ -1,5 +1,8 @@
--- reference - https://blog.codeminer42.com/a-noobs-neovim-journey-pt-2-but-how/
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
-require('config.options')
-require('config.keybinds')
-require('config.plugins')
+vim.lsp.set_log_level("ERROR")
+
+require("config.bootstrap")
+require("config.options")
+require("config.keymaps")
